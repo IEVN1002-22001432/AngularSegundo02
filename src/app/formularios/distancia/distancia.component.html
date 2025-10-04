@@ -1,0 +1,47 @@
+<div>
+  <h1>Multiplica numeros</h1>
+  <form [formGroup]="formulario">
+    <div class="mb-3">
+
+      <div class="row">
+        <div class="col-1">
+          <label for="x1" class="form-label">x1</label>
+        </div>
+        <div class="col-2">
+          <input type="number" id="x1" class="form-control" formControlName="x1">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-1">
+          <label for="x2" class="form-label">x2</label>
+        </div>
+        <div class="col-2">
+          <input type="number" id="x2" class="form-control" formControlName="x2">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-1">
+          <label for="y1" class="form-label">y1</label>
+        </div>
+        <div class="col-2">
+          <input type="number" id="y1" class="form-control" formControlName="y1">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-1">
+          <label for="y2" class="form-label">y2</label>
+        </div>
+        <div class="col-2">
+          <input type="number" id="y2" class="form-control" formControlName="y2">
+        </div>
+      </div>
+
+      <br>
+      <button class="btn btn-primary" (click)="Distancia()">Calcular</button>
+      <h2>La distancia entre 2 puntos es: {{resultado}}</h2>
+    </div>
+  </form>
+</div>
