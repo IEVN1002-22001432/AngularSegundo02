@@ -8,6 +8,7 @@ import { CalculadoraDistancias } from './distancia';
   templateUrl: './distancia.component.html',
   styleUrl: './distancia.component.css'
 })
+
 export class DistanciaComponent {
   formulario!:FormGroup;
   resultado!:number;

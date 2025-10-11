@@ -1,0 +1,53 @@
+<div class="row">
+  <h1>Calculadora de zodiaco</h1>
+  <form [formGroup]="formulario" class="col-6 p-2 pe-4">
+    <div class="mb-3">
+      <h3>Datos personales</h3>
+      <div class="d-flex flex-row mb-2">
+        <label for="numero1" class="form-label col-3">Nombre</label>
+        <input type="text" id="nombre" class="form-control" formControlName="nombre">
+      </div>
+
+      <div class="d-flex flex-row mb-2">
+        <label for="apaterno" class="form-label col-3">A paterno</label>
+        <input type="text" id="apaterno" class="form-control" formControlName="apaterno">
+      </div>
+
+      <div class="d-flex flex-row mb-2">
+        <label for="amaterno" class="form-label col-3">A materno</label>
+        <input type="text" id="amaterno" class="form-control" formControlName="amaterno">
+      </div>
+
+      <h4>Fecha de nacimiento</h4>
+      <div class="d-flex flex-row mb-2">
+        <label for="dia" class="form-label col-3">Dia</label>
+        <input type="number" id="dia" class="form-control" formControlName="dia" min="1" max="31">
+      </div>
+
+      <div class="d-flex flex-row mb-2">
+        <label for="mes" class="form-label col-3">Mes</label>
+        <input type="number" id="mes" class="form-control" formControlName="mes" min="1" max="12">
+      </div>
+
+      <div class="d-flex flex-row mb-2">
+        <label for="ano" class="form-label col-3">Año</label>
+        <input type="number" id="ano" class="form-control" formControlName="ano">
+      </div>
+
+      <h4>Sexo</h4>
+      <input type="radio" class="me-2" id="sexom" name="sexo" value="M" formControlName="sexo">
+      <label for="masculino" class="form-label">Masculino</label>
+      <br>
+      <input type="radio" class="me-2" id="sexof" name="sexo" value="F" formControlName="sexo">
+      <label for="femenino" class="form-label">Femenino</label>
+      <br>
+      <button class="btn btn-primary" (click)="Imprimir()">Imprimir</button>
+    </div>
+  </form>
+  <div class="col-6 p-2">
+    <p>Hola {{nombre}}</p><br>
+    <p>Tienes {{edad}} años</p><br>
+    <p>Tu signo zodiacal es {{signo}}</p><br>
+    <img [src]="imagenURL" alt="" width="200vh">
+  </div>
+</div>

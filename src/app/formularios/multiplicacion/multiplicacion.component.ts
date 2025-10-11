@@ -23,6 +23,6 @@ export class MultiplicacionComponent {
   multNumeros():void{
     let n1 = this.formulario.value.numero1;
     let n2 = this.formulario.value.numero2;
-    this.resultado = n1*n2;
+    this.resultado = n1 * n2;
   }
 }
