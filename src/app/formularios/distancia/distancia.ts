@@ -1,12 +1,11 @@
-export class CalculadoraDistancias{
-  x1!:number;
-  x2!:number;
-  y1!:number;
-  y2!:number;
+export class Distancia{
+  x1:number = 0;
+  y1:number = 0;
+  x2:number = 0;
+  y2:number = 0;
+  resultado:number = 0;
 
-  calcularDistancia():number{
-  let res = Math.sqrt(Math.pow((this.x2-this.x1), 2) + Math.pow((this.y2-this.y1), 2));
-
-  return res;
+  CalcDistancia():void {
+    this.resultado = Math.sqrt(((this.x2 - this.x1)**2) + ((this.y2 - this.y1)**2));
   }
 }

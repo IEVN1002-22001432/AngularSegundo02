@@ -1,60 +1,103 @@
-export class CalculadorZodiaco{
-  signosNombre:string[]=[
-    'Rata',
-    'Buey',
-    'Tigre',
-    'Conejo',
-    'Dragon',
-    'Serpiente',
-    'Caballo',
-    'Cabra',
-    'Mono',
-    'Gallo',
-    'Perro',
-    'Cerdo'];
+export class Zodiaco{
+  dias:number = 0;
+  mes:number = 0;
+  anno:number = 0;
+  nombre:string = "";
+  aPaterno:string = "";
+  aMaterno:string = "";
+  sexo:string = "";
 
-  signosURL:string[]=[
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Rata-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Buey-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Tigre-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Conejo-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Dragon-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Serpiente-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Caballo-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Cabra-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Mono-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Gallo-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Perro-768x657-1.jpg',
-    'https://ccl.uanl.mx/wp-content/uploads/2023/10/06_horoscopo_chino_Cerdo-768x657-1.jpg',];
+  annoDeSigno:number = 0;
+  signoNom:string = "";
+  signoImg:string = "";
+  nombreFull:string = "";
+  edad:number = 0;
+  hoy:Date = new Date();
+  fechaNac:Date = new Date();
 
-  dia!:number;
-  mes!:number;
-  ano!:number;
-  nombre!:string;
-  apaterno!:string;
-  amaterno!:string;
-  sexo!:string;
-
-  CalcularZodiaco():[string, string]{
-    let index = (this.ano - 1900) % 12;
-    return [this.signosNombre[index], this.signosURL[index]]
-  }
-
-  CalcularEdad():number{
-    let hoy = new Date();
-    let edad = hoy.getFullYear() - this.ano;
-
-    if(this.mes >= hoy.getMonth() && this.dia > hoy.getDate()){
-      edad--;
+  CalcularSigno():void{
+    this.annoDeSigno = this.anno % 12;
+    this.nombreFull = this.nombre + " " + this.aPaterno + " " + this.aMaterno;
+    for(let zod of this.zodiacos){
+      if(zod.numero == this.annoDeSigno){
+        this.signoNom = zod.nombre;
+        this.signoImg = zod.imagen;
+      }
     }
-    return edad;
+    this.CalcularEdad();
   }
 
-  CalcularNombre():string{
-    return this.nombre + " " + this.apaterno + " " + this.amaterno;
+  CalcularEdad():void{
+    this.edad = this.hoy.getFullYear() - this.fechaNac.getFullYear();
+    console.log(this.hoy.getMonth(), this.fechaNac.getMonth())
+    console.log(this.hoy.getDate(), this.fechaNac.getDate())
+    if(this.hoy.getMonth() <= this.fechaNac.getMonth() && this.hoy.getDate() < this.fechaNac.getDate()){
+      this.edad = this.edad - 1;
+    }
+
   }
 
-  CalcularSexo():string{
-    return this.sexo;
-  }
+  zodiacos = [
+    {
+    numero: 0,
+    nombre: "mono",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Mono.jpg"
+  },
+    {
+    numero: 1,
+    nombre: "gallo",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Gallo.jpg"
+  },
+    {
+    numero: 2,
+    nombre: "perro",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Perro.jpg"
+  },
+    {
+    numero: 3,
+    nombre: "cerdo",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Cerdo.jpg"
+  },
+    {
+    numero: 4,
+    nombre: "rata",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Rata.jpg"
+  },
+    {
+    numero: 5,
+    nombre: "buey",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Buey.jpg"
+  },
+    {
+    numero: 6,
+    nombre: "tigre",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Tigre.jpg"
+  },
+    {
+    numero: 7,
+    nombre: "conejo",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Conejo.jpg"
+  },
+    {
+    numero: 8,
+    nombre: "dragon",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Dragon.jpg"
+  },
+    {
+    numero: 9,
+    nombre: "serpiente",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Serpiente.jpg"
+  },
+    {
+    numero: 10,
+    nombre: "caballo",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Caballo.jpg"
+  },
+    {
+    numero: 11,
+    nombre: "cabra",
+    imagen: "https://confuciomag.com/wp-content/uploads/2016/01/06_horoscopo_chino_Cabra.jpg"
+  },
+  ]
 }
+
